@@ -1159,4 +1159,26 @@ with aba_editar:
               with st.spinner("Removendo registros duplicados da planilha..."):
                 try:
                   aba_sheet = conectar_planilha()
-                  excluir_linhas
+                  excluir_linhas_planilha(aba_sheet, linhas_apagar)
+                  st.cache_data.clear()
+                  if "teo_duplicados_df" in st.session_state:
+                    del st.session_state["teo_duplicados_df"]
+                  st.success(
+                      f"🗑️ {len(linhas_apagar)} linha(s) duplicada(s)"
+                      " removida(s) da planilha!"
+                  )
+                  st.rerun()
+                except Exception as e:
+                  st.error(
+                      f"Erro ao apagar duplicados: {type(e).__name__}: {e}"
+                  )
+                  st.code(traceback.format_exc(), language="text")
+
+st.markdown(
+    """
+    <div class="teo-footer">
+        Criado por Nilton R Silva • Téo — Triagem e Endereços Oficiais
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
